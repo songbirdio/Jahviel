@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Consultation | Jahviels</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background-color: #f8f6f2;
+        height: 100vh;
+
+        background-image: url("Jahviels DP 1@3x-100.jpg.jpeg");
+        background-size: cover; /* 👈 makes it fit the screen */
+        background-position: center; /* 👈 keeps focus centered */
+        background-repeat: no-repeat; /* 👈 prevents tiling */
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .book {
+        color: #c9a24d;
+      }
+      .booking-card {
+        background: #fff;
+        padding: 40px;
+        max-width: 420px;
+        width: 100%;
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+
+      .booking-card h1 {
+        font-family: "Playfair Display", serif;
+        margin-bottom: 10px;
+      }
+
+      .booking-card p {
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 14px;
+      }
+
+      .booking-card input,
+      .booking-card select {
+        width: 100%;
+        padding: 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 14px;
+      }
+
+      .booking-card input:focus,
+      .booking-card select:focus {
+        outline: none;
+        border-color: #c9a24d;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background: #075330;
+        color: #fff;
+        border: none;
+        border-radius: 15px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #c9a24d;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="booking">
+      <div class="booking-card">
+        <h1 class="book">Book a Session</h1>
+        <p>
+          Let us know what service you’re interested in and we’ll take it from
+          there.
+        </p>
+
+        <form id="bookingForm">
+          <input type="text" id="name" placeholder="Your Full Name" required />
+          <select id="service" required>
+            <option value="">Select Service</option>
+            <option>Glow Skin Treatments</option>
+            <option>Deep Facial Treatments</option>
+            <option>Special Care Treatments</option>
+            <option>Deep Tissue Massage</option>
+            <option>Facial Treatment</option>
+            <option>Full Body Massage</option>
+            <option>Aromatherapy Massage</option>
+            <option>Hot Stone Massage</option>
+            <option>Deep Tissue Massage</option>
+            <option>Swedish Massage</option>
+            <option>Back Massage</option>
+            <option>Face and Shoulder Massage</option>
+            <option>Reflexology Massage</option>
+            <option>Scalp Massage</option>
+          </select>
+
+          <button type="submit" class="btn">Continue to WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const service = document.getElementById("service").value;
+
+          const phoneNumber = "2348060825107"; // Jahviels WhatsApp number
+
+          const message = `Hello Jahviels Natural Global Clinic,
+
+My name is ${name}.
+I would like to book a session for:
+${service}
+
+Please let me know the available time slots. Thank you.`;
+
+          const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+          window.location.href = whatsappURL;
+        });
+    </script>
+  </body>
+</html>
